@@ -2,7 +2,9 @@
 
 A small, movable on-screen button for **WoW Forever** that switches between **Keyboard** and **Controller (Gamepad UI)** modes with one click. You don't have to dig through *Options → System → Gamepad (Alpha) → Enable Gamepad UI* every time you pick up or put down a controller.
 
-![The Kinjara Input Swapper button on screen](screenshots/button.png)
+![The button's Keyboard-mode and Controller-mode icons](screenshots/button.png)
+
+*The button shows the mode you're currently in: Keyboard (left) or Controller (right).*
 
 ## Features
 
