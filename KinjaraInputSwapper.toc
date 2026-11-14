@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Kinjara Input Swapper
+## Notes: One-click button to swap between Keyboard and Controller (Gamepad UI) mode.
+## Author: Kinjara
+## Version: 1.0.0
+## X-Website: https://github.com/Kinjara-EntityZero/KinjaraInputSwapper
+## SavedVariables: KinjaraInputSwapperDB
+
+KinjaraInputSwapper.lua
