@@ -34,7 +34,7 @@ A small, movable on-screen button for **WoW Forever** that switches between **Ke
    Interface\AddOns\KinjaraInputSwapper\KinjaraInputSwapper.lua
    Interface\AddOns\KinjaraInputSwapper\icons\...
    ```
-5. Fully restart the game. A `/reload` isn't enough for a newly installed addon.
+5. `/reload` to pickup the add on. 
 
 ## Usage
 
