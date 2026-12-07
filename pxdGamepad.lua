@@ -49,6 +49,12 @@ local function Ask(enable, reason)
     popup:SetBackdropColor(0.05, 0.05, 0.1, 0.96)
     popup:SetBackdropBorderColor(0, 0.9, 1, 1)
     popup:EnableMouse(true)
+    -- controller: A (PAD1) = Yes, B (PAD2) = No
+    popup:EnableGamePadButton(true)
+    popup:SetScript("OnGamePadButtonDown", function(self, key)
+      if key == "PAD1" then self:Hide(); Switch(target)
+      elseif key == "PAD2" then self:Hide() end
+    end)
 
     local icon = popup:CreateTexture(nil, "ARTWORK")
     icon:SetSize(88, 88); icon:SetPoint("LEFT", 14, 0)
@@ -77,6 +83,9 @@ local function Ask(enable, reason)
       b:SetScript("OnLeave", function() paint(false) end)
       b:SetScript("OnClick", onClick)
     end
+    popup.yesHint = popup:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    popup.yesHint:SetPoint("TOPLEFT", body, "BOTTOMLEFT", 0, -6)
+    popup.yesHint:SetText("Controller: A = Yes, B = No")
     Button("Yes", -14, true, function() popup:Hide(); Switch(target) end)
     Button("No", -104, false, function() popup:Hide() end)
   end
