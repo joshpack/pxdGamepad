@@ -13,7 +13,7 @@ The original is a full settings-heavy addon. All I wanted was the popup that sho
 - The settings window (opacity, size, icon style, colour pickers, background, lock) and the saved options behind it.
 - The key binding and the "prompt when a controller disconnects" option.
 - The two icon styles and the keyboard icon.
-- About 500 of the original ~600 lines of Lua. What's left is about 130.
+- About 500 of the original ~600 lines of Lua. What is left is about 150.
 
 Why: every option was one more thing to configure, look at and break. The addon only needs to answer one question when a controller shows up.
 
