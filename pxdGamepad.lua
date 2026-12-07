@@ -96,15 +96,14 @@ SlashCmdList["PXDGAMEPAD"] = function() if popup then popup:Hide() end; Ask(not 
 
 -- small icon button to switch by hand: click = ask, drag = move (Shift not needed)
 local button = CreateFrame("Button", "pxdGamepadButton", UIParent)
-button:SetSize(40, 40); button:SetFrameStrata("MEDIUM")
+button:SetSize(48, 48); button:SetFrameStrata("MEDIUM")
 button:SetClampedToScreen(true); button:SetMovable(true)
 button:RegisterForDrag("LeftButton")
 local tex = button:CreateTexture(nil, "ARTWORK")
 tex:SetAllPoints(); tex:SetTexture(ICON, nil, nil, "TRILINEAR")
 local glow = button:CreateTexture(nil, "HIGHLIGHT")
 glow:SetAllPoints(); glow:SetTexture(ICON, nil, nil, "TRILINEAR"); glow:SetBlendMode("ADD"); glow:SetAlpha(0.4)
-local function Look()
-  if IsOn() then tex:SetDesaturated(false); tex:SetAlpha(1) else tex:SetDesaturated(true); tex:SetAlpha(0.75) end
+local function Look() tex:SetDesaturated(false); tex:SetAlpha(1); button:SetAlpha(1) end
 end
 button:SetScript("OnClick", function() if popup then popup:Hide() end; Ask(not IsOn()) end)
 button:SetScript("OnDragStart", function(self) self:StartMoving() end)
