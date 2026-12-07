@@ -109,7 +109,6 @@ tex:SetAllPoints(); tex:SetTexture(ICON, nil, nil, "TRILINEAR")
 local glow = button:CreateTexture(nil, "HIGHLIGHT")
 glow:SetAllPoints(); glow:SetTexture(ICON, nil, nil, "TRILINEAR"); glow:SetBlendMode("ADD"); glow:SetAlpha(0.4)
 local function Look() tex:SetDesaturated(false); tex:SetAlpha(1); button:SetAlpha(1) end
-end
 button:SetScript("OnClick", function() if popup then popup:Hide() end; Ask(not IsOn()) end)
 button:SetScript("OnDragStart", function(self) self:StartMoving() end)
 button:SetScript("OnDragStop", function(self)
