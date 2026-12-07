@@ -4,7 +4,7 @@
 
 local CVAR, ON, OFF = "InputDeviceInterfaceStyle", "1", "0"
 local STARTUP_GRACE = 5   -- the game reports an already-plugged-in controller at login; ignore that
-local ICON = "Interface\AddOns\pxdGamepad\controller"
+local ICON = "Interface/AddOns/pxdGamepad/controller"
 
 local GetCVarValue = (C_CVar and C_CVar.GetCVar) or GetCVar
 local SetCVarValue = (C_CVar and C_CVar.SetCVar) or SetCVar
@@ -37,7 +37,7 @@ local function Ask(enable, reason)
     popup:SetSize(380, 130)
     popup:SetPoint("CENTER", 0, 160)
     popup:SetFrameStrata("DIALOG")
-    popup:SetBackdrop({ bgFile = "Interface\Buttons\WHITE8x8", edgeFile = "Interface\Buttons\WHITE8x8", edgeSize = 1 })
+    popup:SetBackdrop({ bgFile = "Interface/Buttons/WHITE8x8", edgeFile = "Interface/Buttons/WHITE8x8", edgeSize = 1 })
     popup:SetBackdropColor(0.05, 0.05, 0.1, 0.96)
     popup:SetBackdropBorderColor(0, 0.9, 1, 1)
     popup:EnableMouse(true)
@@ -57,7 +57,7 @@ local function Ask(enable, reason)
     local function Button(text, x, primary, onClick)
       local b = CreateFrame("Button", nil, popup, "BackdropTemplate")
       b:SetSize(80, 24); b:SetPoint("BOTTOMRIGHT", x, 12)
-      b:SetBackdrop({ bgFile = "Interface\Buttons\WHITE8x8", edgeFile = "Interface\Buttons\WHITE8x8", edgeSize = 1 })
+      b:SetBackdrop({ bgFile = "Interface/Buttons/WHITE8x8", edgeFile = "Interface/Buttons/WHITE8x8", edgeSize = 1 })
       local fs = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
       fs:SetPoint("CENTER"); fs:SetText(text)
       local function paint(over)
