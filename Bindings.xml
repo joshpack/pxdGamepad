@@ -1,5 +1,0 @@
-<Bindings>
-	<Binding name="KINJARAINPUTSWAPPER_TOGGLE" header="KINJARAINPUTSWAPPER" category="ADDONS">
-		KinjaraInputSwapper_Toggle()
-	</Binding>
-</Bindings>

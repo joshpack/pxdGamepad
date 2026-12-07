@@ -1,0 +1,91 @@
+-- pxd Gamepad: when a controller connects, ask once whether to switch to controller mode.
+-- Yes = turns on "Enable Gamepad UI" (the game reloads the interface). No = nothing happens.
+-- Slimmed down from Kinjara Input Swapper (MIT, (c) 2026 Kinjara).
+
+local CVAR, ON, OFF = "InputDeviceInterfaceStyle", "1", "0"
+local STARTUP_GRACE = 5   -- the game reports an already-plugged-in controller at login; ignore that
+local ICON = "Interface\AddOns\pxdGamepad\controller"
+
+local GetCVarValue = (C_CVar and C_CVar.GetCVar) or GetCVar
+local SetCVarValue = (C_CVar and C_CVar.SetCVar) or SetCVar
+
+local function IsOn() return GetCVarValue(CVAR) == ON end
+
+local events = CreateFrame("Frame")
+local pendingSwitch = false
+
+local function Switch()
+  if InCombatLockdown() then
+    pendingSwitch = true
+    events:RegisterEvent("PLAYER_REGEN_ENABLED")
+    UIErrorsFrame:AddMessage("pxd Gamepad: switching to controller mode after combat.", 1, 0.8, 0)
+    return
+  end
+  SetCVarValue(CVAR, ON)
+end
+
+-- own flat window (no Blizzard popup, so nothing can get blocked)
+local popup
+local function Ask()
+  if GetCVarValue(CVAR) == nil or IsOn() then return end
+  if not popup then
+    popup = CreateFrame("Frame", "pxdGamepadPopup", UIParent, "BackdropTemplate")
+    popup:SetSize(380, 130)
+    popup:SetPoint("CENTER", 0, 160)
+    popup:SetFrameStrata("DIALOG")
+    popup:SetBackdrop({ bgFile = "Interface\Buttons\WHITE8x8", edgeFile = "Interface\Buttons\WHITE8x8", edgeSize = 1 })
+    popup:SetBackdropColor(0.05, 0.05, 0.1, 0.96)
+    popup:SetBackdropBorderColor(0, 0.9, 1, 1)
+    popup:EnableMouse(true)
+
+    local icon = popup:CreateTexture(nil, "ARTWORK")
+    icon:SetSize(88, 88); icon:SetPoint("LEFT", 14, 0)
+    icon:SetTexture(ICON, nil, nil, "TRILINEAR")
+
+    local head = popup:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
+    head:SetPoint("TOPLEFT", icon, "TOPRIGHT", 14, -4)
+    head:SetText("Controller connected")
+    head:SetTextColor(0, 0.9, 1)
+    local body = popup:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    body:SetPoint("TOPLEFT", head, "BOTTOMLEFT", 0, -6)
+    body:SetPoint("RIGHT", popup, "RIGHT", -14, 0)
+    body:SetJustifyH("LEFT")
+    body:SetText("Switch to controller mode?\nThis reloads your interface.")
+
+    local function Button(text, x, primary, onClick)
+      local b = CreateFrame("Button", nil, popup, "BackdropTemplate")
+      b:SetSize(80, 24); b:SetPoint("BOTTOMRIGHT", x, 12)
+      b:SetBackdrop({ bgFile = "Interface\Buttons\WHITE8x8", edgeFile = "Interface\Buttons\WHITE8x8", edgeSize = 1 })
+      local fs = b:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+      fs:SetPoint("CENTER"); fs:SetText(text)
+      local function paint(over)
+        if primary then b:SetBackdropColor(0, over and 0.75 or 0.6, over and 0.9 or 0.75, 1); b:SetBackdropBorderColor(0, 0.9, 1, 1)
+        else b:SetBackdropColor(over and 0.25 or 0.15, over and 0.25 or 0.15, over and 0.32 or 0.2, 1); b:SetBackdropBorderColor(0.4, 0.4, 0.5, 1) end
+      end
+      paint(false)
+      b:SetScript("OnEnter", function() paint(true) end)
+      b:SetScript("OnLeave", function() paint(false) end)
+      b:SetScript("OnClick", onClick)
+    end
+    Button("Yes", -14, true, function() popup:Hide(); Switch() end)
+    Button("No", -104, false, function() popup:Hide() end)
+  end
+  popup:Show()
+end
+
+local readyAt = math.huge
+events:RegisterEvent("PLAYER_ENTERING_WORLD")
+pcall(events.RegisterEvent, events, "GAME_PAD_CONNECTED")
+events:SetScript("OnEvent", function(self, event)
+  if event == "GAME_PAD_CONNECTED" then
+    if GetTime() >= readyAt then Ask() end
+  elseif event == "PLAYER_ENTERING_WORLD" then
+    readyAt = GetTime() + STARTUP_GRACE
+  elseif event == "PLAYER_REGEN_ENABLED" then
+    self:UnregisterEvent("PLAYER_REGEN_ENABLED")
+    if pendingSwitch then pendingSwitch = false; SetCVarValue(CVAR, ON) end
+  end
+end)
+
+SLASH_PXDGAMEPAD1 = "/pxdgamepad"
+SlashCmdList["PXDGAMEPAD"] = function() if popup then popup:Hide() end; Ask() end

@@ -1,8 +1,0 @@
-# OS files
-Thumbs.db
-desktop.ini
-.DS_Store
-
-# Image source files (keep the exported .tga icons, not the working files)
-*.psd
-*.xcf
