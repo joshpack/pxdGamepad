@@ -15,6 +15,14 @@ local events = CreateFrame("Frame")
 local pendingSwitch = false
 
 local db
+-- sets the option, checks it really changed, then reloads so the game picks it up
+local function Apply(enable)
+  SetCVarValue(CVAR, enable and ON or OFF)
+  if C_GamePad and C_GamePad.SetEnabled then pcall(C_GamePad.SetEnabled, enable and true or false) end
+  local now = GetCVarValue(CVAR)
+  DEFAULT_CHAT_FRAME:AddMessage("|cff00e5ffpxd Gamepad|r: " .. CVAR .. " is now " .. tostring(now) .. (now == (enable and ON or OFF) and ", reloading..." or " (did not change!)"), 1, 1, 0.6)
+  if now == (enable and ON or OFF) then C_Timer.After(0.5, ReloadUI) end
+end
 local function Switch(enable)
   if InCombatLockdown() then
     pendingSwitch = enable and "on" or "off"
@@ -22,7 +30,7 @@ local function Switch(enable)
     UIErrorsFrame:AddMessage("pxd Gamepad: switching to controller mode after combat.", 1, 0.8, 0)
     return
   end
-  SetCVarValue(CVAR, enable and ON or OFF)
+  Apply(enable)
 end
 
 -- own flat window (no Blizzard popup, so nothing can get blocked)
@@ -87,7 +95,7 @@ events:SetScript("OnEvent", function(self, event)
     readyAt = GetTime() + STARTUP_GRACE
   elseif event == "PLAYER_REGEN_ENABLED" then
     self:UnregisterEvent("PLAYER_REGEN_ENABLED")
-    if pendingSwitch then local v = pendingSwitch == "on"; pendingSwitch = false; SetCVarValue(CVAR, v and ON or OFF) end
+    if pendingSwitch then local v = pendingSwitch == "on"; pendingSwitch = false; Apply(v) end
   end
 end)
 
