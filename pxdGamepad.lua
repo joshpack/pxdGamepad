@@ -83,9 +83,6 @@ local function Ask(enable, reason)
       b:SetScript("OnLeave", function() paint(false) end)
       b:SetScript("OnClick", onClick)
     end
-    popup.yesHint = popup:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
-    popup.yesHint:SetPoint("TOPLEFT", body, "BOTTOMLEFT", 0, -6)
-    popup.yesHint:SetText("Controller: A = Yes, B = No")
     Button("Yes", -14, true, function() popup:Hide(); Switch(target) end)
     Button("No", -104, false, function() popup:Hide() end)
   end
