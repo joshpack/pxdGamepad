@@ -4,5 +4,6 @@
 ## Author: pxd (based on Kinjara Input Swapper by Kinjara, MIT)
 ## Version: 1.0.0
 ## IconTexture: Interface\AddOns\pxdGamepad\controller
+## SavedVariables: pxdGamepadDB
 
 pxdGamepad.lua
