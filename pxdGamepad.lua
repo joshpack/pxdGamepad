@@ -142,6 +142,11 @@ button:SetScript("OnEnter", function(self)
 end)
 button:SetScript("OnLeave", function() GameTooltip:Hide() end)
 button:SetPoint("CENTER", UIParent, "CENTER", 0, 200)
+-- with the pxd hub installed the on-screen button is replaced by a menu entry
+if pxdHub and pxdHub.Register then
+  pxdHub.Register("pxd Gamepad", function() if popup then popup:Hide() end; Ask(not IsOn()) end, "Switch between keyboard and controller mode")
+  button:Hide()
+end
 local loader = CreateFrame("Frame")
 loader:RegisterEvent("PLAYER_LOGIN")
 loader:RegisterEvent("CVAR_UPDATE")

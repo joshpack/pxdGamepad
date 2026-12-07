@@ -2,6 +2,7 @@
 ## Title: pxd Gamepad
 ## Notes: When a controller is plugged in, asks if you want to switch to controller (Gamepad UI) mode.
 ## Author: pxd (based on Kinjara Input Swapper by Kinjara, MIT)
+## OptionalDeps: pxdHub
 ## Version: 1.0.0
 ## IconTexture: Interface\AddOns\pxdGamepad\controller
 ## SavedVariables: pxdGamepadDB
