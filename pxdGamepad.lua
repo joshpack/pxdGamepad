@@ -96,7 +96,7 @@ SlashCmdList["PXDGAMEPAD"] = function() if popup then popup:Hide() end; Ask(not 
 
 -- small icon button to switch by hand: click = ask, drag = move (Shift not needed)
 local button = CreateFrame("Button", "pxdGamepadButton", UIParent)
-button:SetSize(64, 64); button:SetFrameStrata("MEDIUM")
+button:SetSize(43, 43); button:SetFrameStrata("MEDIUM")
 button:SetClampedToScreen(true); button:SetMovable(true)
 button:RegisterForDrag("LeftButton")
 -- solid backing so the button can always be seen, even if the picture is slow to load
