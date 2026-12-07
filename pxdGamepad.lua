@@ -17,17 +17,20 @@ local pendingSwitch = false
 local db
 -- sets the option, checks it really changed, then reloads so the game picks it up
 local function Apply(enable)
-  SetCVarValue(CVAR, enable and ON or OFF)
-  if C_GamePad and C_GamePad.SetEnabled then pcall(C_GamePad.SetEnabled, enable and true or false) end
+  local want = enable and ON or OFF
+  local ok, err = pcall(SetCVarValue, CVAR, want)
+  if GetCVarValue(CVAR) ~= want then pcall(ConsoleExec, CVAR .. " " .. want) end   -- second way to set it
   local now = GetCVarValue(CVAR)
-  DEFAULT_CHAT_FRAME:AddMessage("|cff00e5ffpxd Gamepad|r: " .. CVAR .. " is now " .. tostring(now) .. (now == (enable and ON or OFF) and ", reloading..." or " (did not change!)"), 1, 1, 0.6)
-  if now == (enable and ON or OFF) then C_Timer.After(0.5, ReloadUI) end
+  DEFAULT_CHAT_FRAME:AddMessage("|cff00e5ffpxd Gamepad|r: " .. CVAR .. " = " .. tostring(now)
+    .. (ok and "" or (" (error: " .. tostring(err) .. ")")) .. (now == want and ", reloading..." or " (wanted " .. want .. ", reloading anyway)"), 1, 1, 0.6)
+  -- reload either way: the interface only picks the new mode up on a reload
+  C_Timer.After(0.7, ReloadUI)
 end
 local function Switch(enable)
   if InCombatLockdown() then
     pendingSwitch = enable and "on" or "off"
     events:RegisterEvent("PLAYER_REGEN_ENABLED")
-    UIErrorsFrame:AddMessage("pxd Gamepad: switching to controller mode after combat.", 1, 0.8, 0)
+    UIErrorsFrame:AddMessage("pxd Gamepad: switching modes after combat.", 1, 0.8, 0)
     return
   end
   Apply(enable)
